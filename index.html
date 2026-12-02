@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Trabajá con nosotros · Grupo Silva</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<script>
+  /* ============ CONFIGURACIÓN ============
+     RECEPTOR_URL: dirección de la aplicación web del proyecto "Portal · Receptor"
+     (termina en /exec). Es pública por definición: no es un secreto.
+     MODO_PRUEBA: true mientras se usen solo datos ficticios. */
+  var RECEPTOR_URL = 'https://script.google.com/macros/s/AKfycbwAx2DcuSl8dUprw87Ey17tGz_hYEFCfinm8B3BUgOuyX3j-b1RX2iw51wJDjfFHSKE2Q/exec';
+  var MODO_PRUEBA = true;
+  var VERSION_TEXTO = 'v0-borrador';
+</script>
+<style>
+:root{--azul:#202F57;--azul-2:#2B3D70;--amarillo:#FEC800;--bg:#F3F5F9;--ink:#151C2C;--ink2:#46506A;--ink3:#6B7590;--line:#DADFEA;--bad:#B42318;--bad-l:#FDECEA;--ok:#147A4B;--ok-l:#E2F4EA}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 "Lato",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+.prueba{background:#6A44C2;color:#fff;text-align:center;font-size:.86rem;padding:8px 12px;font-weight:700}
+.hero{background:var(--azul);color:#fff;padding:28px 20px 70px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:34px solid rgba(254,200,0,.18)}
+.hero .in{max-width:680px;margin:0 auto;position:relative;z-index:1}
+.hero .logo{background:#fff;border-radius:14px;padding:10px 14px;display:inline-block}
+.hero .logo img{width:150px;height:auto;display:block}
+.hero h1{font-size:2rem;font-weight:900;margin:22px 0 6px;letter-spacing:-.01em;line-height:1.15}
+.hero p{margin:0;color:#D3DAEC;max-width:520px}
+main{max-width:680px;margin:-46px auto 40px;padding:0 14px;position:relative;z-index:2}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(20,30,60,.08);padding:24px}
+.progreso{height:6px;background:#E8ECF4;border-radius:4px;overflow:hidden;margin:-4px 0 20px}.progreso i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--azul),#3A5190);transition:width .3s}
+h2{font-size:1.05rem;font-weight:900;margin:22px 0 12px;display:flex;gap:10px;align-items:center}
+h2 span{width:26px;height:26px;border-radius:50%;background:var(--amarillo);color:var(--azul);display:grid;place-items:center;font-size:.85rem}
+h2:first-of-type{margin-top:0}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+label.c{display:block;margin-bottom:14px}
+label.c>b{display:block;font-size:.88rem;margin-bottom:5px}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:11px 13px;font:inherit;background:#fff;color:var(--ink);min-height:48px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--azul);box-shadow:0 0 0 4px rgba(32,47,87,.12)}
+textarea{min-height:90px;resize:vertical}
+.c small{display:block;color:var(--ink3);font-size:.8rem;margin-top:4px}
+.c.err input,.c.err select,.c.err textarea{border-color:var(--bad);background:var(--bad-l)}
+.c .msg{display:block;color:var(--bad);font-size:.82rem;margin-top:4px;font-weight:700}
+.archivo{border:2px dashed var(--line);border-radius:14px;padding:20px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s;display:block}
+.archivo:hover,.archivo.sobre{border-color:var(--azul);background:#F2F5FB}
+.archivo b{display:block;color:var(--azul)}.archivo span{font-size:.84rem;color:var(--ink3)}
+.archivo.lleno{border-style:solid;border-color:var(--ok);background:var(--ok-l)}
+.archivo.err{border-color:var(--bad);background:var(--bad-l)}
+.info{background:#F6F8FC;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:.88rem;color:var(--ink2);margin-bottom:14px}
+.info p{margin:0 0 6px}.info p:last-child{margin:0}
+.borrador{display:inline-block;background:#EFE9FB;color:#6A44C2;border-radius:6px;padding:1px 8px;font-size:.74rem;font-weight:900;margin-bottom:8px}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:10px;cursor:pointer;font-size:.92rem}
+.chk input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--azul)}
+.chk.err{border-color:var(--bad);background:var(--bad-l)}
+.chk em{font-style:normal;font-size:.78rem;font-weight:900;color:var(--ink3);display:block;margin-top:2px}
+.trampa{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.enviar{width:100%;margin-top:16px;border:0;border-radius:12px;background:var(--azul);color:#fff;font:900 1.02rem "Lato",sans-serif;min-height:54px;cursor:pointer;display:flex;gap:10px;align-items:center;justify-content:center;transition:background .15s}
+.enviar:hover{background:var(--azul-2)}.enviar[disabled]{opacity:.6;cursor:not-allowed}
+.giro{width:18px;height:18px;border:3px solid #fff;border-right-color:transparent;border-radius:50%;animation:g .7s linear infinite}@keyframes g{to{transform:rotate(360deg)}}
+.alerta{border-radius:12px;padding:12px 14px;font-size:.92rem;margin-top:14px;font-weight:700}
+.alerta.bad{background:var(--bad-l);color:var(--bad)}
+.listo{text-align:center;padding:16px 4px}
+.listo .ok{width:72px;height:72px;border-radius:50%;background:var(--ok-l);color:var(--ok);display:grid;place-items:center;margin:0 auto 14px}
+.listo .ok svg{width:36px;height:36px}
+.listo h2{justify-content:center;font-size:1.4rem;margin:0 0 8px}
+.listo .num{display:inline-block;font:900 1.3rem ui-monospace,Menlo,Consolas,monospace;background:#F2F5FB;border:1px solid var(--line);border-radius:10px;padding:8px 16px;margin:8px 0 12px;letter-spacing:.06em}
+footer{text-align:center;color:var(--ink3);font-size:.8rem;padding:0 16px 30px}
+:focus-visible{outline:3px solid #8FB0FF;outline-offset:2px}
+@media(max-width:560px){.g2{grid-template-columns:1fr}.hero h1{font-size:1.6rem}.card{padding:18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="prueba" id="avisoPrueba" hidden>Entorno de prueba: usá solo datos ficticios. Los textos de privacidad son un borrador.</div>
+<header class="hero"><div class="in">
+  <div class="logo"><img src="data:image/png;base64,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" alt="Grupo Silva" width="150" height="48"></div>
+  <h1>Trabajá con nosotros</h1>
+  <p>Dejanos tus datos y tu CV. Revisamos cada postulación y te contactamos si tu perfil coincide con lo que buscamos.</p>
+</div></header>
+<main>
+  <div class="card" id="tarjeta">
+    <form id="form" novalidate>
+      <div class="progreso" aria-hidden="true"><i id="barra"></i></div>
+      <h2><span>1</span>Tus datos</h2>
+      <label class="c"><b>Dirección de correo electrónico</b><input type="email" name="email" autocomplete="email" maxlength="200" inputmode="email" required></label>
+      <label class="c"><b>Apellido y Nombre</b><input type="text" name="apellidoNombre" autocomplete="name" maxlength="160" required><small>Primero el apellido y después el nombre. Por ejemplo: Pérez, Juan Carlos</small></label>
+      <div class="g2">
+        <label class="c"><b>Teléfono</b><input type="tel" name="telefono" autocomplete="tel" maxlength="30" inputmode="tel" required><small>Con característica, por ejemplo 381 555 0000</small></label>
+        <label class="c"><b>Localidad</b><input type="text" name="localidad" autocomplete="address-level2" maxlength="80" required></label>
+      </div>
+
+      <h2><span>2</span>Puesto</h2>
+      <label class="c"><b>Puesto al que aplicas</b><select name="busquedaId" id="busqueda"><option value="">Cargando búsquedas…</option></select></label>
+
+      <h2><span>3</span>Sobre vos</h2>
+      <label class="c"><b>Cuéntanos sobre vos, ¿cuáles son tus intereses, hobbies, familia? <span style="font-weight:400;color:var(--ink3)">(opcional)</span></b><textarea name="sobreVos" maxlength="1500"></textarea><small>Compartí solo lo que te resulte cómodo.</small></label>
+      <label class="c"><b>Queremos conocer sobre tu formación, cuéntanos que estudias o estudiaste.</b><textarea name="formacion" maxlength="1500" required></textarea></label>
+      <label class="c"><b>¿Qué es lo que más valoras de una empresa al momento de sumarte? <span style="font-weight:400;color:var(--ink3)">(opcional)</span></b><textarea name="valoraEmpresa" maxlength="1000"></textarea></label>
+      <div class="g2">
+        <label class="c"><b>Nivel de dominio Paquete office</b><select name="office" required><option value="">Elegí una opción…</option><option value="ninguno">No lo uso</option><option value="basico">Básico</option><option value="intermedio">Intermedio</option><option value="avanzado">Avanzado</option></select></label>
+        <label class="c"><b>¿Conducís, vehículo? ¿Contas con licencia de manejo?</b><select name="licencia" required><option value="">Elegí una opción…</option><option value="conduce">Conduzco y tengo licencia vigente</option><option value="licencia">Tengo licencia vigente pero no conduzco habitualmente</option><option value="sin_licencia">No tengo licencia</option></select></label>
+      </div>
+
+      <h2><span>4</span>Adjuntanos tu CV</h2>
+      <label class="archivo" id="zona" tabindex="0">
+        <b id="zonaTit">Adjúntanos tu CV: elegilo o arrastralo acá</b>
+        <span id="zonaSub">PDF o Word, hasta 5 MB</span>
+        <input type="file" id="cv" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
+      </label>
+      <span class="c" id="cvErr" style="display:block;margin-top:6px"></span>
+      <label class="c" style="margin-top:14px"><b>Algo más que quieras comentarnos <span style="font-weight:400;color:var(--ink3)">(opcional)</span></b><textarea name="mensaje" maxlength="1000"></textarea></label>
+
+      <h2><span>5</span>Tus datos personales</h2>
+      <div class="info">
+        <span class="borrador" id="marcaBorrador" hidden>BORRADOR · pendiente de validación de Personas</span>
+        <p>Grupo Silva usa los datos y el CV que envíes para gestionar tu postulación. Los guarda en su almacenamiento propio y no los comparte con terceros ajenos al proceso.</p>
+        <p>Podés pedir acceder, corregir o eliminar tus datos escribiendo a <b>[correo de contacto a definir por Personas]</b>, conforme a la Ley 25.326 de Protección de los Datos Personales.</p>
+      </div>
+      <label class="chk" id="chkProceso"><input type="checkbox" name="consentimientoProceso"><span>Acepto que Grupo Silva use mis datos y mi CV para gestionar esta postulación.<em>OBLIGATORIO PARA POSTULARTE</em></span></label>
+      <label class="chk"><input type="checkbox" name="consentimientoConservacion"><span>Autorizo a Grupo Silva a conservar mis datos y mi CV después de esta búsqueda para tenerme en cuenta en futuras oportunidades. Puedo retirar esta autorización cuando quiera.<em>OPCIONAL · NO AFECTA TU POSTULACIÓN</em></span></label>
+      <div class="trampa" aria-hidden="true"><label>Sitio web <input type="text" name="web" tabindex="-1" autocomplete="off"></label></div>
+
+      <button class="enviar" type="submit" id="enviar">Enviar postulación</button>
+      <div id="estado" role="alert"></div>
+    </form>
+  </div>
+</main>
+<footer>Grupo Silva · Tucumán, Argentina</footer>
+<script>
+(function () {
+  'use strict';
+  var form = document.getElementById('form'), enviar = document.getElementById('enviar'), estado = document.getElementById('estado');
+  var MAX = 5 * 1024 * 1024, t0 = Date.now(), archivo = null, envioId = nuevoId(), enviando = false;
+  var configurado = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(RECEPTOR_URL);
+
+  function nuevoId() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    var b = new Uint8Array(16); crypto.getRandomValues(b); b[6] = (b[6] & 15) | 64; b[8] = (b[8] & 63) | 128;
+    var h = Array.prototype.map.call(b, function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+    return h.slice(0, 8) + '-' + h.slice(8, 12) + '-' + h.slice(12, 16) + '-' + h.slice(16, 20) + '-' + h.slice(20);
+  }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function mostrarError(txt) { estado.innerHTML = '<div class="alerta bad">' + esc(txt) + '</div>'; }
+
+  if (MODO_PRUEBA) { document.getElementById('avisoPrueba').hidden = false; document.getElementById('marcaBorrador').hidden = false; }
+
+  // Búsquedas publicadas (solo puesto, sector y sucursal)
+  var sel = document.getElementById('busqueda');
+  if (!configurado) {
+    sel.innerHTML = '<option value="">Formulario sin configurar</option>';
+    enviar.disabled = true;
+    mostrarError('Este formulario todavía no está conectado. Falta configurar la dirección del receptor.');
+  } else {
+    fetch(RECEPTOR_URL + '?accion=busquedas').then(function (r) { return r.json(); }).then(function (d) {
+      if (!d.ok) throw new Error(d.error);
+      sel.innerHTML = '<option value="">Elegí una búsqueda…</option>' + d.busquedas.map(function (b) {
+        return '<option value="' + esc(b.id) + '">' + esc(b.puesto) + ' · ' + esc(b.sector) + (b.sucursal ? ' · ' + esc(b.sucursal) : '') + '</option>';
+      }).join('') + '<option value="espontanea">No encuentro mi búsqueda: postulación espontánea</option>';
+    }).catch(function () {
+      sel.innerHTML = '<option value="espontanea">Postulación espontánea</option>';
+    });
+  }
+
+  // CV
+  var zona = document.getElementById('zona'), input = document.getElementById('cv');
+  function elegir(f) {
+    var err = document.getElementById('cvErr'); err.innerHTML = ''; zona.classList.remove('err', 'lleno'); archivo = null;
+    if (!f) return;
+    var ok = /\.(pdf|docx?|PDF|DOCX?)$/.test(f.name);
+    if (!ok) { zona.classList.add('err'); err.innerHTML = '<span class="msg">El CV tiene que ser PDF o Word.</span>'; return; }
+    if (f.size > MAX) { zona.classList.add('err'); err.innerHTML = '<span class="msg">El archivo pesa ' + (f.size / 1048576).toFixed(1) + ' MB. El máximo es 5 MB.</span>'; return; }
+    if (!f.size) { zona.classList.add('err'); err.innerHTML = '<span class="msg">El archivo está vacío.</span>'; return; }
+    archivo = f; zona.classList.add('lleno');
+    document.getElementById('zonaTit').textContent = f.name;
+    document.getElementById('zonaSub').textContent = (f.size / 1024 < 1024 ? Math.round(f.size / 1024) + ' KB' : (f.size / 1048576).toFixed(1) + ' MB') + ' · tocá para cambiarlo';
+    progreso();
+  }
+  input.addEventListener('change', function () { elegir(input.files[0]); });
+  zona.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.click(); } });
+  zona.addEventListener('dragover', function (e) { e.preventDefault(); zona.classList.add('sobre'); });
+  zona.addEventListener('dragleave', function () { zona.classList.remove('sobre'); });
+  zona.addEventListener('drop', function (e) { e.preventDefault(); zona.classList.remove('sobre'); elegir(e.dataTransfer.files[0]); });
+
+  // "Apellido y Nombre" en un solo campo: con coma la separación es exacta; sin coma se toma la primera palabra como apellido
+  function partirNombre(v) {
+    var s = String(v || '').replace(/\s+/g, ' ').trim();
+    if (!s) return null;
+    if (s.indexOf(',') >= 0) { var ap = s.slice(0, s.indexOf(',')).trim(), no = s.slice(s.indexOf(',') + 1).replace(/,/g, ' ').trim(); return ap && no ? { apellido: ap, nombre: no } : null; }
+    var w = s.split(' '); return w.length >= 2 ? { apellido: w[0], nombre: w.slice(1).join(' ') } : null;
+  }
+
+  // Validación mientras se completa
+  var reglas = {
+    email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Revisá tu correo electrónico.'; },
+    apellidoNombre: function (v) { return partirNombre(v) ? '' : 'Ingresá tu apellido y tu nombre.'; },
+    telefono: function (v) { var d = v.replace(/\D/g, ''); return d.length >= 8 && d.length <= 15 ? '' : 'Revisá tu teléfono.'; },
+    localidad: function (v) { return v.trim() ? '' : 'Ingresá tu localidad.'; },
+    busquedaId: function (v) { return v ? '' : 'Elegí una búsqueda o la postulación espontánea.'; },
+    formacion: function (v) { return v.trim() ? '' : 'Contanos sobre tu formación.'; },
+    office: function (v) { return v ? '' : 'Elegí tu nivel de Office.'; },
+    licencia: function (v) { return v ? '' : 'Elegí una opción.'; }
+  };
+  function validarCampo(nombre, mostrar) {
+    var el = form.elements[nombre], c = el.closest('.c'), m = reglas[nombre](el.value);
+    var prev = c.querySelector('.msg'); if (prev) prev.remove(); c.classList.remove('err');
+    if (m && mostrar) { c.classList.add('err'); var s = document.createElement('span'); s.className = 'msg'; s.textContent = m; c.appendChild(s); }
+    return !m;
+  }
+  Object.keys(reglas).forEach(function (n) {
+    form.elements[n].addEventListener('blur', function () { if (form.elements[n].value) validarCampo(n, true); });
+    form.elements[n].addEventListener('input', function () { if (form.elements[n].closest('.c').classList.contains('err')) validarCampo(n, true); progreso(); });
+    form.elements[n].addEventListener('change', progreso);
+  });
+  form.elements.consentimientoProceso.addEventListener('change', function () { document.getElementById('chkProceso').classList.remove('err'); progreso(); });
+  function progreso() {
+    var total = Object.keys(reglas).length + 2, ok = 0;
+    Object.keys(reglas).forEach(function (n) { if (!reglas[n](form.elements[n].value)) ok++; });
+    if (archivo) ok++; if (form.elements.consentimientoProceso.checked) ok++;
+    document.getElementById('barra').style.width = Math.round(ok / total * 100) + '%';
+  }
+
+  function leerBase64(f) {
+    return new Promise(function (res, rej) { var r = new FileReader(); r.onload = function () { res(String(r.result).split(',')[1] || ''); }; r.onerror = rej; r.readAsDataURL(f); });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (enviando || !configurado) return;
+    estado.innerHTML = '';
+    var primero = null;
+    Object.keys(reglas).forEach(function (n) { if (!validarCampo(n, true) && !primero) primero = form.elements[n]; });
+    if (!archivo) { zona.classList.add('err'); document.getElementById('cvErr').innerHTML = '<span class="msg">Adjuntá tu CV.</span>'; primero = primero || zona; }
+    if (!form.elements.consentimientoProceso.checked) { document.getElementById('chkProceso').classList.add('err'); primero = primero || form.elements.consentimientoProceso; }
+    if (primero) { mostrarError('Revisá los datos marcados.'); primero.focus(); return; }
+    enviando = true; enviar.disabled = true; enviar.innerHTML = '<span class="giro"></span> Enviando…';
+    leerBase64(archivo).then(function (b64) {
+      var f = form.elements;
+      var datos = {
+        envioId: envioId, apellidoNombre: f.apellidoNombre.value, email: f.email.value, telefono: f.telefono.value,
+        localidad: f.localidad.value, busquedaId: f.busquedaId.value, sobreVos: f.sobreVos.value, formacion: f.formacion.value,
+        valoraEmpresa: f.valoraEmpresa.value, office: f.office.value, licencia: f.licencia.value, mensaje: f.mensaje.value,
+        consentimientoProceso: f.consentimientoProceso.checked, consentimientoConservacion: f.consentimientoConservacion.checked,
+        versionTexto: VERSION_TEXTO, web: f.web.value, msLlenado: Date.now() - t0, cv: { nombre: archivo.name, base64: b64 }
+      };
+      // text/plain evita la consulta previa de CORS, que Apps Script no responde
+      return fetch(RECEPTOR_URL, { method: 'POST', body: JSON.stringify(datos), redirect: 'follow' }).then(function (r) { return r.json(); });
+    }).then(function (r) {
+      if (!r.ok) {
+        mostrarError(r.error || 'No pudimos guardar tu postulación. Volvé a intentarlo.');
+        if (r.campo && form.elements[r.campo] && form.elements[r.campo].closest) { var c = form.elements[r.campo].closest('.c'); if (c) c.classList.add('err'); }
+        return;
+      }
+      document.getElementById('tarjeta').innerHTML = '<div class="listo"><div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></div><h2>¡Recibimos tu postulación!</h2><p>Guardá este número por si necesitás consultarnos:</p><div class="num">' + esc(r.numero) + '</div><p style="color:var(--ink3);font-size:.9rem;margin:0">Si tu perfil coincide con la búsqueda, te vamos a contactar.</p></div>';
+      window.scrollTo(0, 0);
+    }).catch(function () {
+      // Se conserva el mismo identificador: si el envío anterior sí llegó, reintentar no lo duplica
+      mostrarError('No pudimos confirmar el envío por un problema de conexión. Volvé a tocar "Enviar postulación": si ya se había recibido, no se duplica.');
+    }).finally(function () {
+      enviando = false;
+      if (document.getElementById('enviar')) { enviar.disabled = false; enviar.textContent = 'Enviar postulación'; }
+    });
+  });
+})();
+</script>
+</body>
+</html>
